@@ -61,6 +61,9 @@ class User extends Authenticatable implements PasskeyUser
             : $initials;
     }
 
+    /**
+     * @return HasMany<Person, $this>
+     */
     public function people(): HasMany
     {
         return $this->hasMany(Person::class);

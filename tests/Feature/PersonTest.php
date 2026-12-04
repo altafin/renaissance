@@ -11,7 +11,7 @@ it('cria uma pessoa física com sucesso', function () {
     $person = Person::create([
         'user_id' => $user->id,
         'name' => 'João da Silva',
-        'type' => PersonType::Física
+        'type' => PersonType::Física,
     ]);
 
     expect($person)

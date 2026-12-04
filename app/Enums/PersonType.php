@@ -9,7 +9,7 @@ enum PersonType: int
 
     public function label(): string
     {
-        return match($this) {
+        return match ($this) {
             self::Física => 'Pessoa Física',
             self::Jurídica => 'Pessoa Jurídica',
         };

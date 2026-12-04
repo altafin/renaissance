@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\PersonType;
+use Database\Factories\PersonFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['user_id', 'name', 'type'])]
 class Person extends Model
 {
+    /** @use HasFactory<PersonFactory> */
     use HasFactory;
 
     protected function casts(): array
@@ -20,6 +22,9 @@ class Person extends Model
         ];
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
