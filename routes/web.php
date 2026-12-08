@@ -6,6 +6,8 @@ Route::view('/', 'welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
+    Route::livewire('people', 'pages::people.index')->name('people.index');
+    Route::livewire('people/create', 'pages::people.create')->name('people.create');
 });
 
 require __DIR__.'/settings.php';
