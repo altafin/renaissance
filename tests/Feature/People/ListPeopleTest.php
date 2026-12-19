@@ -34,5 +34,6 @@ test('lista apenas as pessoas do usuário autenticado', function () {
         ->assertOk()
         ->assertSee($ownPerson->name)
         ->assertSee('Pessoa Física')
+        ->assertSee(route('people.edit', $ownPerson))
         ->assertDontSee($otherPerson->name);
 });

@@ -54,6 +54,7 @@ new #[Title('Pessoas')] class extends Component {
                 <flux:table.column>{{ __('Nome') }}</flux:table.column>
                 <flux:table.column>{{ __('Tipo') }}</flux:table.column>
                 <flux:table.column>{{ __('Cadastro') }}</flux:table.column>
+                <flux:table.column align="end">{{ __('Ações') }}</flux:table.column>
             </flux:table.columns>
 
             <flux:table.rows>
@@ -71,6 +72,18 @@ new #[Title('Pessoas')] class extends Component {
 
                         <flux:table.cell>
                             {{ $person->created_at?->format('d/m/Y') }}
+                        </flux:table.cell>
+
+                        <flux:table.cell align="end">
+                            <flux:button
+                                size="sm"
+                                variant="ghost"
+                                icon="pencil-square"
+                                :href="route('people.edit', $person)"
+                                wire:navigate
+                            >
+                                {{ __('Editar') }}
+                            </flux:button>
                         </flux:table.cell>
                     </flux:table.row>
                 @endforeach

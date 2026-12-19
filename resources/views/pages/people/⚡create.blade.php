@@ -1,10 +1,10 @@
 <?php
 
 use App\Enums\PersonType;
+use App\Models\Person;
 use App\Models\User;
 use Flux\Flux;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\Rule;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
@@ -15,10 +15,7 @@ new #[Title('Novo Cliente')] class extends Component {
 
     public function save(): void
     {
-        $validated = $this->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'type' => ['required', 'integer', Rule::in(array_column(PersonType::cases(), 'value'))],
-        ]);
+        $validated = $this->validate(Person::validationRules());
 
         /** @var User $user */
         $user = Auth::user();
