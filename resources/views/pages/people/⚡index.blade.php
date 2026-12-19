@@ -2,6 +2,7 @@
 
 use App\Models\Person;
 use App\Models\User;
+use Flux\Flux;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
@@ -11,6 +12,24 @@ use Livewire\WithPagination;
 
 new #[Title('Pessoas')] class extends Component {
     use WithPagination;
+
+    public function delete(int $personId): void
+    {
+        $person = Person::query()->findOrFail($personId);
+
+        abort_unless($person->user_id === Auth::id(), 403);
+
+        $person->delete();
+
+        unset($this->people);
+
+        if ($this->people->isEmpty()) {
+            $this->resetPage();
+            unset($this->people);
+        }
+
+        Flux::toast(variant: 'success', text: __('Pessoa removida com sucesso.'));
+    }
 
     /**
      * @return LengthAwarePaginator<int, Person>
@@ -75,15 +94,38 @@ new #[Title('Pessoas')] class extends Component {
                         </flux:table.cell>
 
                         <flux:table.cell align="end">
-                            <flux:button
-                                size="sm"
-                                variant="ghost"
-                                icon="pencil-square"
-                                :href="route('people.edit', $person)"
-                                wire:navigate
-                            >
-                                {{ __('Editar') }}
-                            </flux:button>
+                            <div class="flex items-center justify-end gap-2">
+                                <flux:button
+                                    size="sm"
+                                    variant="ghost"
+                                    icon="pencil-square"
+                                    :href="route('people.edit', $person)"
+                                    wire:navigate
+                                >
+                                    {{ __('Editar') }}
+                                </flux:button>
+
+                                <flux:button
+                                    size="sm"
+                                    variant="ghost"
+                                    icon="trash"
+                                    class="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
+                                    x-on:click="
+                                        window.confirmAction({
+                                            title: @js(__('Excluir pessoa?')),
+                                            text: @js(__('Tem certeza que deseja excluir :name?', ['name' => $person->name])),
+                                            confirmButtonText: @js(__('Sim, excluir')),
+                                            cancelButtonText: @js(__('Cancelar')),
+                                        }).then((result) => {
+                                            if (result.isConfirmed) {
+                                                $wire.delete({{ $person->id }});
+                                            }
+                                        })
+                                    "
+                                >
+                                    {{ __('Excluir') }}
+                                </flux:button>
+                            </div>
                         </flux:table.cell>
                     </flux:table.row>
                 @endforeach
