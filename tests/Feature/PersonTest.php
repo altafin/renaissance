@@ -1,7 +1,8 @@
 <?php
 
 use App\Enums\PersonType;
-use App\Models\Person;
+use App\Models\Person\Category;
+use App\Models\Person\Person;
 use App\Models\User;
 
 it('cria uma pessoa física com sucesso', function () {
@@ -50,4 +51,15 @@ it('deleta as pessoas quando o usuário é deletado (cascade)', function () {
     $user->delete();
 
     expect(Person::count())->toBe(0);
+});
+
+it('pode associar categorias a uma pessoa via factory', function () {
+    $person = Person::factory()->create();
+    $category = Category::factory()->create(['name' => 'Cliente']);
+
+    $person->categories()->attach($category);
+
+    expect($person->categories)->toHaveCount(1)
+        ->and($person->categories->first()->name)->toBe('Cliente')
+        ->and($category->people)->toHaveCount(1);
 });

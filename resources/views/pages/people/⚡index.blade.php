@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\Person;
+use App\Models\Person\Person;
 use App\Models\User;
 use Flux\Flux;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -10,7 +10,8 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\WithPagination;
 
-new #[Title('Pessoas')] class extends Component {
+new #[Title('Pessoas')]
+class extends Component {
     use WithPagination;
 
     public function delete(int $personId): void

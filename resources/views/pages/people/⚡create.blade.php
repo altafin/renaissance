@@ -1,14 +1,15 @@
 <?php
 
 use App\Enums\PersonType;
-use App\Models\Person;
+use App\Models\Person\Person;
 use App\Models\User;
 use Flux\Flux;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-new #[Title('Novo Cliente')] class extends Component {
+new #[Title('Novo Cliente')]
+class extends Component {
     public string $name = '';
 
     public int|string $type = '';
@@ -22,7 +23,7 @@ new #[Title('Novo Cliente')] class extends Component {
 
         $user->people()->create([
             'name' => $validated['name'],
-            'type' => (int) $validated['type'],
+            'type' => (int)$validated['type'],
         ]);
 
         $this->reset(['name', 'type']);

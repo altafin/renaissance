@@ -1,13 +1,14 @@
 <?php
 
 use App\Enums\PersonType;
-use App\Models\Person;
+use App\Models\Person\Person;
 use Flux\Flux;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-new #[Title('Editar pessoa')] class extends Component {
+new #[Title('Editar pessoa')]
+class extends Component {
     public Person $person;
 
     public string $name = '';
@@ -31,7 +32,7 @@ new #[Title('Editar pessoa')] class extends Component {
 
         $this->person->update([
             'name' => $validated['name'],
-            'type' => (int) $validated['type'],
+            'type' => (int)$validated['type'],
         ]);
 
         Flux::toast(variant: 'success', text: __('Pessoa atualizada com sucesso.'));

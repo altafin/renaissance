@@ -1,7 +1,7 @@
 <?php
 
 use App\Enums\PersonType;
-use App\Models\Person;
+use App\Models\Person\Person;
 use App\Models\User;
 use Livewire\Livewire;
 

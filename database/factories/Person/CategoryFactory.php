@@ -1,16 +1,14 @@
 <?php
 
-namespace Database\Factories;
+namespace Database\Factories\Person;
 
-use App\Enums\PersonType;
-use App\Models\Person;
-use App\Models\User;
+use App\Models\Person\Category;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<Person>
+ * @extends Factory<Category>
  */
-class PersonFactory extends Factory
+class CategoryFactory extends Factory
 {
     /**
      * Define the model's default state.
@@ -20,9 +18,7 @@ class PersonFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id' => User::factory(),
             'name' => fake()->name(),
-            'type' => fake()->randomElement(PersonType::cases()),
         ];
     }
 }
