@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-new #[Title('Novo Cliente')]
+new #[Title('Nova Pessoa')]
 class extends Component {
     public string $name = '';
 
@@ -28,14 +28,14 @@ class extends Component {
 
         $this->reset(['name', 'type']);
 
-        Flux::toast(variant: 'success', text: __('Cliente cadastrado com sucesso.'));
+        Flux::toast(variant: 'success', text: __('Pessoa cadastrada com sucesso.'));
     }
 }; ?>
 
 <section class="w-full max-w-xl space-y-6">
     <div>
-        <flux:heading size="lg">{{ __('Cadastrar cliente') }}</flux:heading>
-        <flux:text class="mt-1">{{ __('Informe o nome do cliente para realizar o cadastro.') }}</flux:text>
+        <flux:heading size="lg">{{ __('Cadastrar pessoa') }}</flux:heading>
+        <flux:text class="mt-1">{{ __('Informe o nome da pessoa para realizar o cadastro.') }}</flux:text>
     </div>
 
     <form wire:submit="save" class="space-y-6">

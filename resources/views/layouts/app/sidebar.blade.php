@@ -28,6 +28,21 @@
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
+            <flux:sidebar.nav>
+                <flux:sidebar.group :heading="__('Cadastro')" class="grid">
+
+                    <flux:sidebar.item
+                        icon="users"
+                        :href="route('client.index')"
+                        :current="request()->routeIs('client.*')"
+                        wire:navigate
+                    >
+                        {{ __('Clientes') }}
+                    </flux:sidebar.item>
+
+                </flux:sidebar.group>
+            </flux:sidebar.nav>
+
             <flux:spacer />
 
             <flux:sidebar.nav>

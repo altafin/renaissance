@@ -42,6 +42,7 @@ class extends Component {
         $user = Auth::user();
 
         return $user->people()
+            ->with('categories')
             ->latest()
             ->paginate(10);
     }
@@ -74,6 +75,7 @@ class extends Component {
                 <flux:table.column>{{ __('Nome') }}</flux:table.column>
                 <flux:table.column>{{ __('Tipo') }}</flux:table.column>
                 <flux:table.column>{{ __('Cadastro') }}</flux:table.column>
+                <flux:table.column>{{ __('Categoria') }}</flux:table.column>
                 <flux:table.column align="end">{{ __('Ações') }}</flux:table.column>
             </flux:table.columns>
 
@@ -92,6 +94,14 @@ class extends Component {
 
                         <flux:table.cell>
                             {{ $person->created_at?->format('d/m/Y') }}
+                        </flux:table.cell>
+
+                        <flux:table.cell>
+                            @foreach($person->categories as $category)
+                            <flux:badge size="sm">
+                                {{ $category->name }}
+                            </flux:badge>
+                            @endforeach
                         </flux:table.cell>
 
                         <flux:table.cell align="end">
