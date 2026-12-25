@@ -63,10 +63,10 @@ class User extends Authenticatable implements PasskeyUser
     }
 
     /**
-     * @return HasMany<Person, $this>
+     * @param class-string<Person> $model
      */
-    public function people(): HasMany
+    public function people(string $model = Person::class): HasMany
     {
-        return $this->hasMany(Person::class);
+        return $this->hasMany($model);
     }
 }

@@ -24,6 +24,7 @@ class Category extends Model
      */
     public function people(): BelongsToMany
     {
-        return $this->belongsToMany(Person::class, 'people_has_categories');
+        return $this->belongsToMany(Person::class, 'people_has_categories')
+            ->withTimestamps();
     }
 }

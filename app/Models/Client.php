@@ -7,5 +7,5 @@ use App\Models\Person\Person;
 
 class Client extends Person
 {
-    public const CATEGORY = 1;
+    public const ?int CATEGORY = 1;
 }

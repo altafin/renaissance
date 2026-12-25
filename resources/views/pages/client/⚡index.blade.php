@@ -2,6 +2,7 @@
 
 use App\Models\Person\Person;
 use App\Models\User;
+use App\Models\Client;
 use Flux\Flux;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
@@ -41,8 +42,8 @@ class extends Component {
         /** @var User $user */
         $user = Auth::user();
 
-        return $user->people()
-            ->whereRelation('categories', 'people_categories.id', 1)
+        return $user->people(Client::class)
+            ->with('categories')
             ->latest()
             ->paginate(10);
     }

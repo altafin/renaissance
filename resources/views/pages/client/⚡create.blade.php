@@ -3,6 +3,7 @@
 use App\Enums\PersonType;
 use App\Models\Person\Person;
 use App\Models\User;
+use App\Models\Client;
 use Flux\Flux;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Title;
@@ -21,7 +22,7 @@ class extends Component {
         /** @var User $user */
         $user = Auth::user();
 
-        $user->people()->create([
+        $user->people(Client::class)->create([
             'name' => $validated['name'],
             'type' => (int)$validated['type'],
         ]);
