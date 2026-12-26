@@ -12,6 +12,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::livewire('client', 'pages::client.index')->name('client.index');
     Route::livewire('client/create', 'pages::client.create')->name('client.create');
+    Route::livewire('client/{person}/edit', 'pages::client.edit')->name('client.edit');
+    Route::livewire('client/{person}/documents', 'pages::client.documents')->name('client.documents');
 });
 
 require __DIR__.'/settings.php';

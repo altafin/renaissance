@@ -30,7 +30,7 @@ class extends Component {
             unset($this->people);
         }
 
-        Flux::toast(variant: 'success', text: __('Pessoa removida com sucesso.'));
+        Flux::toast(variant: 'success', text: __('Cliente removido com sucesso.'));
     }
 
     /**
@@ -102,7 +102,7 @@ class extends Component {
                                     size="sm"
                                     variant="ghost"
                                     icon="pencil-square"
-                                    :href="route('people.edit', $person)"
+                                    :href="route('client.edit', $person)"
                                     wire:navigate
                                 >
                                     {{ __('Editar') }}
@@ -115,7 +115,7 @@ class extends Component {
                                     class="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
                                     x-on:click="
                                         window.confirmAction({
-                                            title: @js(__('Excluir pessoa?')),
+                                            title: @js(__('Excluir cliente?')),
                                             text: @js(__('Tem certeza que deseja excluir :name?', ['name' => $person->name])),
                                             confirmButtonText: @js(__('Sim, excluir')),
                                             cancelButtonText: @js(__('Cancelar')),
